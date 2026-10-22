@@ -22,7 +22,7 @@
     <td width="50%" valign="top">
       <h3><a href="https://picknewai.com/">PickNewAI.com</a></h3>
       <p><strong>GMV 超过人民币 1 万元</strong></p>
-      <a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md"><img src="https://raw.githubusercontent.com/The-AlexLiu/Growth-Operations-Portfolio/main/assets/picknewai/home-desktop.png" alt="PickNewAI 精选截图" width="100%"></a>
+      <a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md"><img src="./assets/picknewai-featured.png" alt="PickNewAI 精选截图" width="100%"></a>
       <p><a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md">查看项目详情 →</a></p>
     </td>
   </tr>
