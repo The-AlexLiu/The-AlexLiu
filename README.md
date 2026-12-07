@@ -15,7 +15,7 @@
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://aimcodes.com/">AimCodes.com</a></h3>
-      <p><strong>用户量超过 1 万</strong></p>
+      <p><strong>月新增用户超过 1 万</strong></p>
       <a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md"><img src="./assets/aimcodes-preview.svg" alt="AimCodes 精选截图" width="100%"></a>
       <p><a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md">查看项目详情 →</a></p>
     </td>
@@ -30,7 +30,7 @@
 
 ### 面向平台卖家的 Motion 动画
 
-《这双跑鞋好像见过》以 Roy·Alex 跑鞋店为例，沿着买家从刷到跑鞋、搜索到下单的路径，讲解展示广告、品牌广告与商品广告如何配合，以及卖家如何分配预算。
+《这双跑鞋好像见过》是我在做美客多平台商家运营时，为平台商家制作的一支广告讲解视频。视频用买家从刷到跑鞋到下单的过程，讲清展示广告、品牌广告和商品广告如何配合，以及预算怎么分。
 
 [<img src="./assets/seller-motion-cover.png" alt="《这双跑鞋好像见过》动画封面" width="720">](https://raw.githubusercontent.com/The-AlexLiu/The-AlexLiu/main/assets/seller-motion.mp4)
 
