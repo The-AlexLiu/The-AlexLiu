@@ -32,6 +32,6 @@
 
 《这双跑鞋好像见过》是我在做美客多平台商家运营时，为平台商家制作的一支广告讲解视频。视频用买家从刷到跑鞋到下单的过程，讲清展示广告、品牌广告和商品广告如何配合，以及预算怎么分。
 
-[<img src="./assets/seller-motion-cover.png" alt="《这双跑鞋好像见过》动画封面" width="720">](https://raw.githubusercontent.com/The-AlexLiu/The-AlexLiu/main/assets/seller-motion.mp4)
+[<img src="./assets/seller-motion-cover.png" alt="播放《这双跑鞋好像见过》" width="720">](https://the-alexliu.github.io/The-AlexLiu/assets/seller-motion.mp4)
 
-[下载完整版 MP4 ↓](https://raw.githubusercontent.com/The-AlexLiu/The-AlexLiu/main/assets/seller-motion.mp4) · 3 分 49 秒 · 中文旁白
+[播放完整版 ▶](https://the-alexliu.github.io/The-AlexLiu/assets/seller-motion.mp4) · [下载 MP4 ↓](https://raw.githubusercontent.com/The-AlexLiu/The-AlexLiu/main/assets/seller-motion.mp4) · 3 分 49 秒 · 中文旁白
