@@ -30,7 +30,7 @@
 
 ### 面向平台卖家的 Motion 动画
 
-《这双跑鞋好像见过》是我在做美客多平台商家运营时，为平台商家制作的一支广告讲解视频。视频用买家从刷到跑鞋到下单的过程，讲清展示广告、品牌广告和商品广告如何配合，以及预算怎么分。
+美客多平台商家运营在职时为平台商家制作的一支广告讲解视频。
 
 [<img src="./assets/seller-motion-cover.png" alt="播放《这双跑鞋好像见过》" width="720">](https://the-alexliu.github.io/The-AlexLiu/assets/seller-motion.mp4)
 
