@@ -28,3 +28,10 @@
   </tr>
 </table>
 
+### 面向平台卖家的 Motion 动画
+
+《这双跑鞋好像见过》以 Roy·Alex 跑鞋店为例，沿着买家从刷到跑鞋、搜索到下单的路径，讲解展示广告、品牌广告与商品广告如何配合，以及卖家如何分配预算。
+
+[<img src="./assets/seller-motion-cover.png" alt="《这双跑鞋好像见过》动画封面" width="720">](https://github.com/The-AlexLiu/The-AlexLiu/blob/main/assets/seller-motion.mp4)
+
+[查看完整视频 →](https://github.com/The-AlexLiu/The-AlexLiu/blob/main/assets/seller-motion.mp4) · 3 分 49 秒 · 中文旁白
