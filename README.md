@@ -4,7 +4,7 @@
 
 根据 GMV 和 ROAS 目标分配 Google Ads、Meta Ads 预算，结合素材测试和站内转化数据优化投放。
 
-[**网页版作品集**](https://the-alexliu.github.io/The-AlexLiu/) · [项目目录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio) · [广告投放](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#广告投放) · [数据与工具](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#数据与运营工具) · [抖音作品](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/douyin.md)
+[**网页版作品集**](https://the-alexliu.github.io/The-AlexLiu/) · [项目目录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio) · [投放](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#广告投放) · [抖音](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/douyin.md)
 
 ## 曾服务的品牌
 
@@ -16,14 +16,14 @@
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md"><img src="./assets/featured/aimcodes.webp" width="100%" alt="AimCodes 的《无畏契约》准星预览页"></a>
-      <p><strong><a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md">AimCodes</a></strong> · 多语种工具站<br><strong>月新增用户超过 1 万</strong></p>
-      <p>为《无畏契约》玩家设计准星预览和复制流程，负责五个语种的 SEO 与数据分析。</p>
+      <p><strong><a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md">AimCodes</a></strong><br><strong>月新增用户过万</strong></p>
+      <p>设计游戏准星预览和复制流程，负责五个语种的 SEO 和用户行为分析。</p>
       <a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md">项目案例</a> · <a href="https://aimcodes.com/zh-cn/">网站</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md"><img src="./assets/featured/picknewai.webp" width="100%" alt="PickNewAI 的 ChatGPT 订阅选购页"></a>
-      <p><strong><a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md">PickNewAI</a></strong> · 订阅导购站<br><strong>GMV 超过 1 万元</strong></p>
-      <p>为 ChatGPT 订阅用户设计选购流程，按账号状态区分商品，用 UTM 标记跨站流量来源。</p>
+      <p><strong><a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md">PickNewAI</a></strong><br><strong>GMV 超 1 万元</strong></p>
+      <p>按订阅状态设计 ChatGPT 选购流程，用 UTM 区分不同入口的点击来源。</p>
       <a href="https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md">项目案例</a> · <a href="https://picknewai.com/">网站</a>
     </td>
   </tr>
