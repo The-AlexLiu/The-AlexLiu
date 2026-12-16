@@ -171,7 +171,7 @@ footer span { margin-right: auto; font-size: 1.3rem; }
   nav { width: 100%; justify-content: space-between; font-size: .94rem; gap: .4rem; }
   nav a:last-child { position: absolute; right: 0; top: .14rem; }
   main { display: flex; flex-direction: column; padding-top: 1.6rem; }
-  .intro { order: -2; padding: 0; }
+  .intro { order: -2; align-self: stretch; padding: 0; }
   h1 { font-size: clamp(2rem, 9.5vw, 3rem); }
   .intro p { font-size: 1rem; line-height: 1.62; margin-top: .74rem; }
   #projects { order: -1; margin-top: 1.4rem; }
@@ -208,6 +208,15 @@ footer span { margin-right: auto; font-size: 1.3rem; }
   .heading a { font-size: .86rem; }
   .brands ul { column-gap: .25rem; }
   footer { font-size: .8rem; gap: .6rem; }
+}
+/* Keep both results visible on shorter phones without shrinking type or tap targets. */
+@media screen and (max-width: 46rem) and (max-height: 40rem) {
+  main { padding-top: 1rem; }
+  .intro p { margin-top: .5rem; }
+  #projects { margin-top: 1rem; }
+  #projects .heading { padding: .35rem 0 .2rem; }
+  .project-grid { margin-top: .8rem; }
+  article + article { margin-top: .4rem; padding-top: .75rem; }
 }
 @media print {
   :root { font-size: 9pt; }
