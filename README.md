@@ -4,7 +4,7 @@
 
 根据 GMV 和 ROAS 目标分配 Google Ads、Meta Ads 预算，结合素材测试和站内转化数据优化投放。
 
-[完整作品集](https://github.com/The-AlexLiu/Growth-Operations-Portfolio) · [广告投放](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#广告投放) · [数据与工具](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#数据与运营工具) · [抖音作品](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/douyin.md)
+[**网页版作品集**](https://the-alexliu.github.io/The-AlexLiu/) · [项目目录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio) · [广告投放](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#广告投放) · [数据与工具](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#数据与运营工具) · [抖音作品](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/douyin.md)
 
 ## 曾服务的品牌
 
