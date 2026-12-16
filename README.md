@@ -2,8 +2,6 @@
 
 目前负责品牌独立站的海外增长，此前从事平台用户增长和代理商广告投放。
 
-根据 GMV 和 ROAS 目标分配 Google Ads、Meta Ads 预算，结合素材测试和站内转化数据优化投放。
-
 [**网页版作品集**](https://the-alexliu.github.io/The-AlexLiu/) · [项目目录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio) · [投放](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#广告投放) · [抖音](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/douyin.md)
 
 ## 曾服务的品牌
