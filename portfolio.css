@@ -586,6 +586,9 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
 @media screen {
   .wrap,.case { container-type: inline-size }
   .mast:has(.menu:not([hidden])) { position: sticky }
+  .bar:has(.menu[aria-expanded=true]) nav { max-height: calc(100dvh - 100% - 1px); overflow-y: auto }
+  .case-bar { min-height: min(3.7rem, 80px) }
+  .reader .impact { text-wrap: balance }
   main > .case .case-bar { position: static }
   .intro-links,.heading,.project-head { flex-wrap: wrap }
   .intro-links { row-gap: .5rem }
@@ -593,6 +596,7 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
   .project-head { row-gap: .72rem }
   .identity,.result { min-width: 0 }
   .language,.foot .social { min-width: 44px }
+  .bar .utilities .i { max-width: 32px; max-height: 32px }
   .wordmark,.foot .social,.place,.intro-links a,.heading .link { white-space: nowrap }
   @container (max-width: 51rem) {
     .bar .github { background: transparent; padding: 0; width: 44px; box-shadow: none; color: var(--ink) }
@@ -606,6 +610,8 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
     .projects { grid-template-columns: 1fr }
   }
   @container (max-width: 20.5rem) {
+    .reader h2 span { white-space: normal }
+    .reader h2 { text-wrap: balance }
     .foot { column-gap: .5rem }
     .foot .social { font-size: .82rem }
     .foot .place .i,.foot .i-linkedin,.case-bar .case-language .i { display: none }
@@ -622,11 +628,30 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
     .foot .place { grid-column: 1/-1; grid-row: 2; justify-self: start }
     .foot .social { font-size: .8rem }
     .foot .social .i,.foot .social:has(+ .to-top) .i-out { display: none }
-    .visit { display: none }
+    .intro .hello { gap: min(.5rem, 2vw) }
+    .intro .hello img { width: min(2rem, 9vw) }
+    .hero .world { width: 37%; right: -3% }
+    .intro p br { display: none }
+    .intro p,.case-link .read { text-wrap: balance }
+    .case-link .read { margin-top: .4rem; gap: .3em }
+    figcaption { flex-wrap: wrap; gap: .3rem }
+    /* At large text sizes give the external destination its own row. */
+    .project { --inset: min(1rem, 5.25vw); --bottom: .4rem }
+    .case-link { border-radius: var(--radius) var(--radius) 0 0 }
+    .visit {
+      grid-area: 2 / 1;
+      place-self: stretch;
+      margin: 0;
+      padding: .48rem var(--inset);
+      background: var(--tint);
+      border: 1px solid var(--border);
+      border-top: 0;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .visit:focus-visible,.case-link:focus-visible { outline-offset: -3px }
     .case-link .result { white-space: normal; text-align: left }
     .case-link .result .value { white-space: nowrap }
     .case-link .summary span { display: inline }
-    .reader h2 span { white-space: normal }
     .case-bar .share { min-width: 44px }
     .case-bar .share span { position: absolute; clip-path: inset(50%); overflow: hidden; white-space: nowrap; width: 1px; height: 1px }
     .case-bar .case-language .i,.case-bar .back .i { display: none }
@@ -643,7 +668,6 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
     .practice { --indent: 0 }
     .practice-icon { display: none }
     .question { grid-column: 2 }
-    .bar .github { display: none }
     .intro-links .button { max-width: 100%; white-space: normal; padding-inline: .55rem; gap: .36rem }
     .intro-links .button .i { width: 1em }
     .bar .wordmark .mark { height: auto }
@@ -651,6 +675,9 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
     .case-bar { gap: .2rem; padding-inline: .5rem }
     .role span { white-space: normal }
   }
+}
+@media screen and (max-width: 47.99rem) {
+  .bar { min-height: min(3.75rem, 76px) }
 }
 @media screen and (min-width: 48rem) {
   @container (max-width: 44rem) {
