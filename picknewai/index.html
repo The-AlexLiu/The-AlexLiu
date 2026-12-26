@@ -38,7 +38,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/alex-180.png">
   <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/display-sc.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../portfolio.css?v=7">
+  <link rel="stylesheet" href="../portfolio.css?v=8">
   <script defer src="../portfolio.js?v=7"></script>
 </head>
 <body>
@@ -58,13 +58,13 @@
           <p class="impact">项目成交额超过人民币 1 万元</p>
           <p class="role">我的工作 · <span>移动端选购流程、</span><wbr><span>中文 SEO、</span><wbr><span>跨站点击追踪</span></p>
         </header>
-        <p>同样是 ChatGPT Pro 10X，续费和到期恢复对应不同的商品。原来的「购买 Pro」按钮把两种用户都带进商城，用户要读完商品条件才能选对。</p>
+        <p>同样是 <span class="term">ChatGPT Pro 10X</span>，续费和到期恢复对应不同的商品。过去只有一个「<span class="term">购买 Pro</span>」<span class="term">按钮</span>，<span class="term">用户</span>得进商城看完条件才能选对。</p>
         <figure>
           <div class="capture" role="group" aria-label="界面截图" id="picknewai-screen">
             <img src="../assets/featured/picknewai-plans.webp" width="1268" height="584" fetchpriority="high" alt="最右侧的 Pro 10X 卡片提供未到期续费和已过期恢复两种选择。">
           </div>
           <figcaption>
-            <span class="caption">PickNewAI 选购页使用 PickAIHub 品牌。价格为 2026 年 10 月截图所示。</span>
+            <span class="caption">PickNewAI 选购页使用 PickAIHub 品牌。截图于 <span class="term">2026 年 10 月</span>，价格仅供参考。</span>
             <span class="pan-hint">左右拖动查看细节</span>
             <button type="button" class="zoom" hidden aria-controls="picknewai-screen" aria-expanded="false">
               <span><svg aria-hidden="true" class="i i-enlarge" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.6"/><path d="m16.2 16.2 5.1 5.1M7.3 10.5h6.4m-3.2-3.2v6.4"/></svg>放大</span>
@@ -74,7 +74,7 @@
         </figure>
         <div class="story">
           <h2>把判断提前到选购页</h2>
-          <p>我把两个入口放在同一张卡片上。用户只要判断自己的订阅是否到期。<span class="on-screen">下面可以试选，不会下单。</span></p>
+          <p>我把两个<span class="term">按钮</span>放在同一张卡片上。<span class="term">用户</span><span class="term">只需</span>判断订阅是否到期。<span class="on-screen">试选不会下单。</span></p>
             <fieldset class="example">
               <legend>当前订阅状态</legend>
               <div class="choices">
@@ -84,18 +84,18 @@
               <div class="outcomes" aria-live="polite" aria-atomic="true">
                   <div class="outcome" id="plan-0">
                     <strong><span class="paper-option">订阅还有效</span><svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16.75M13 4.75 20.25 12 13 19.25"/></svg>未到期续费</strong>
-                    <p>这个入口直接通往续费商品页。用户在选购页就能确认自己符合条件，进入商城后省去一次查找。</p>
+                    <p><span class="term">用户</span>在卡片上就能确认续费条件，点击后<span class="term">直达</span>对应<span class="term">商品页</span>，省去在商城里查找的步骤。</p>
                   </div>
                   <div class="outcome" id="plan-1">
                     <strong><span class="paper-option">订阅已到期</span><svg aria-hidden="true" class="i i-arrow" viewBox="0 0 24 24"><path d="M3.5 12h16.75M13 4.75 20.25 12 13 19.25"/></svg>已过期恢复</strong>
-                    <p>套餐仍是 Pro 10X，入口改为恢复商品页。用户在商城完成下单和支付。</p>
+                    <p>套餐仍是 Pro 10X。点击后进入恢复订阅的<span class="term">商品页</span>，在商城完成下单和支付。</p>
                   </div>
               </div>
             </fieldset>
           <h2>用户从哪个入口进入商城？</h2>
-          <p>同一件商品在首页首屏和方案卡片里都有入口。我用 <code>utm_campaign</code> 区分商品和购买场景，用 <code>utm_content</code> 记录用户点了哪一个按钮。</p>
+          <p><span class="term">同一件商品</span>在首页首屏和方案卡片里都有入口。我用 <code>utm_campaign</code> 区分商品和<span class="term">购买场景</span>，用 <code>utm_content</code> 标记<span class="term">按钮</span>位置。</p>
           <h2>如何确认成交来自哪个入口？</h2>
-          <p><code>checkout_click</code> 记录的是前往商城的点击。要知道某个按钮带来了多少成交，还需要把来源与商城订单匹配。这里的成交额是整个项目的结果。</p>
+          <p><code>checkout_click</code> 只记录前往商城的点击。确认成交来自哪个<span class="term">按钮</span>，需要把点击来源与商城<span class="term">订单</span>匹配。上方展示的是项目总成交额。</p>
         </div>
         <div class="resources">
           <a class="link" href="https://picknewai.com/" target="_blank" rel="noopener noreferrer">访问网站<svg aria-hidden="true" class="i i-out" viewBox="0 0 24 24"><path d="M5.25 18.75 18.5 5.5M6.75 5.5H18.5v11.75"/></svg></a>

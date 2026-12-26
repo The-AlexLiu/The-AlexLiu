@@ -867,6 +867,20 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
     }
   }
 }
+/* Keep short CJK lines together without inserting hard breaks. */
+@media screen {
+  .reader :is(p,.caption) { text-wrap: pretty }
+  .case .case-header :is(h1,h2) span {
+    display: inline-block; max-width: 100%; white-space: normal; text-wrap: balance
+  }
+  .aimcodes:lang(zh) .case-header :is(h1,h2) { text-wrap: wrap }
+  @container (min-width: 16rem) {
+    .reader .term { white-space: nowrap }
+  }
+  @container (max-width: 40rem) {
+    .reader:lang(zh) :is(p,.caption) { text-wrap: balance }
+  }
+}
 /* Linked stories reuse the same text, figures and examples as the in-page reader. */
 .story-page { margin: 0 auto; max-width: 51rem; color: var(--ink) }
 .story-page .case-bar { padding-inline: var(--space); gap: 1.4rem; min-height: min(4.55rem,82px) }
@@ -880,7 +894,6 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
   margin: .45rem 0 1.12rem -.025em; letter-spacing: -.033em;
 }
 .story-page:lang(en) .reader h1 { letter-spacing: -.043em; line-height: 1.2 }
-.story-page .reader h1 span { white-space: nowrap }
 .story-page .reader h2 {
   font-size: 1.36rem; font-weight: 725; letter-spacing: -.025em; line-height: 1.42;
   margin: 2.02rem 0 .56rem; text-wrap: pretty
@@ -917,7 +930,6 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
     .story-page .case-bar .case-language .i { display: none }
   }
   @container (max-width: 24rem) {
-    .story-page .reader h1 span { white-space: normal }
     .story-page .case-bar { gap: .38rem }
     .story-page .case-bar .wordmark { font-size: min(1.21rem,5.5vw) }
     .story-page .wordmark .mark { width: min(1.85rem,8vw) }
