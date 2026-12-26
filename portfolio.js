@@ -1,14 +1,216 @@
-/* Progressive enhancement for navigation, case reading and screenshot details. */
+/* The home page and individual case studies share the same reader controls. */
 (() => {
+  const english = document.documentElement.lang === 'en';
+  const canonical = document.querySelector('link[rel=canonical]').href;
+  const standalone = document.querySelector('main.case');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // A large screenshot can be read using touch, arrows, a mouse drag or the scrollbar.
+  function setupZoom(article) {
+    const zoom = article.querySelector('.zoom');
+    const image = article.querySelector('.capture');
+    const isOpen = () => image.classList.contains('expanded');
+    let drag = null;
+    let moved = false;
+    function expand(open) {
+      zoom.setAttribute('aria-expanded', String(open));
+      image.classList.toggle('expanded', open);
+      if (open) {
+        image.setAttribute('tabindex', '0');
+        // Both product screenshots show the key controls on the right.
+        image.scrollLeft = image.scrollWidth;
+      } else {
+        image.removeAttribute('tabindex');
+        image.scrollLeft = 0;
+      }
+    }
+    function toggle(event) {
+      const opening = !isOpen();
+      expand(opening);
+      if (opening && event.detail === 0) image.focus({preventScroll:true});
+      if (opening && image.getBoundingClientRect().bottom > innerHeight - 50) {
+        image.scrollIntoView({block:'center', behavior:'instant'});
+      }
+    }
+    zoom.hidden = false;
+    image.classList.add('ready');
+    zoom.addEventListener('click', toggle);
+    image.addEventListener('click', event => {
+      if (!moved) toggle(event);
+      moved = false;
+    });
+    image.addEventListener('pointerdown', event => {
+      moved = false;
+      if (!isOpen() || event.pointerType !== 'mouse' || event.button !== 0) return;
+      if (event.clientY - image.getBoundingClientRect().top >= image.clientHeight) return;
+      event.preventDefault();
+      drag = {id:event.pointerId, left:image.scrollLeft, x:event.clientX};
+      image.setPointerCapture(event.pointerId);
+    });
+    image.addEventListener('pointermove', event => {
+      if (!drag || drag.id !== event.pointerId) return;
+      const distance = event.clientX - drag.x;
+      if (Math.abs(distance) < 4 && !moved) return;
+      moved = true;
+      image.scrollLeft = drag.left - distance;
+    });
+    image.addEventListener('lostpointercapture', () => { drag = null; });
+    article.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !isOpen() || event.defaultPrevented) return;
+      event.preventDefault();
+      expand(false);
+      zoom.focus({preventScroll:true});
+    });
+  }
+
+  // On short screens keep the selected option and as much of the answer as possible together.
+  function showExample(article, fromLink) {
+    const box = article.querySelector('.example');
+    const bar = article.querySelector('.case-bar').getBoundingClientRect();
+    const bottom = standalone ? innerHeight : article.getBoundingClientRect().bottom;
+    const rect = box.getBoundingClientRect();
+    const top = rect.top - bar.bottom - 16;
+    const reveal = rect.bottom - bottom + 16;
+    // A shared example needs the question above it. An on-page choice only
+    // needs the minimum movement that makes its answer visible.
+    let distance = Math.min(top, reveal);
+    if (fromLink) {
+      const figure = article.querySelector('figure').getBoundingClientRect().top - bar.bottom - 16;
+      const question = box.closest('.story').getBoundingClientRect().top - bar.bottom - 16;
+      distance = figure >= reveal ? figure : Math.min(top, Math.max(question, reveal));
+    }
+    if (fromLink || distance > 1) {
+      (standalone ? window : article).scrollBy({
+        top: distance, behavior: fromLink || reduced.matches ? 'instant' : 'smooth'
+      });
+    }
+  }
+
+  function setupExample(article) {
+    const box = article.querySelector('.example');
+    const language = article.querySelector('.case-language');
+    const translation = new URL(language.href);
+    const options = [...box.querySelectorAll('input[data-choice]')];
+    let frame;
+    function use(option, fromLink) {
+      const key = option.dataset.choice;
+      article.dataset.example = key;
+      const next = new URL(translation);
+      if (standalone) {
+        next.hash = key;
+        if (!fromLink) history.replaceState(history.state, '', '#' + key);
+      } else {
+        next.searchParams.set('example', key);
+      }
+      language.href = next.href;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (box.getClientRects().length) showExample(article, fromLink);
+      });
+    }
+    // Click also covers tapping an option that was already checked.
+    for (const type of ['click', 'change']) {
+      box.addEventListener(type, event => {
+        if (options.includes(event.target) && event.target.checked) use(event.target, false);
+      });
+    }
+    return key => {
+      const option = options.find(input => input.dataset.choice === key);
+      if (!option) return false;
+      option.checked = true;
+      use(option, true);
+      return true;
+    };
+  }
+
+  function setupShare(article) {
+    const share = article.querySelector('.share');
+    const caption = share.querySelector('span');
+    const label = caption.textContent;
+    const url = standalone ? canonical : new URL(article.id + '/', canonical).href;
+    let reset;
+    share.hidden = false;
+    share.setAttribute('aria-live','polite');
+    share.addEventListener('click', async () => {
+      // Never forward query parameters, tracking codes or unrelated fragments.
+      const link = url + (article.dataset.example ? '#' + article.dataset.example : '');
+      try {
+        await navigator.clipboard.writeText(link);
+        clearTimeout(reset);
+        article.querySelector('.copy-fallback')?.remove();
+        caption.textContent = english ? 'Copied' : '已复制';
+        share.classList.add('copied');
+        reset = setTimeout(() => {
+          caption.textContent = label;
+          share.classList.remove('copied');
+        }, 1800);
+      } catch {
+        // A selectable fallback stays at the toolbar without resetting reading position.
+        let field = article.querySelector('.copy-fallback');
+        if (!field) {
+          field = document.createElement('input');
+          field.className = 'copy-fallback';
+          field.readOnly = true;
+          field.setAttribute('aria-label', english ? 'Case study link' : '案例链接');
+          field.addEventListener('blur', () => field.remove());
+          field.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+              event.preventDefault();
+              share.focus({preventScroll:true});
+            }
+          });
+          article.querySelector('.case-bar').append(field);
+        }
+        field.value = link;
+        field.focus({preventScroll:true});
+        field.select();
+      }
+    });
+  }
+
+  // Print media fits figures to the paper and can reset both scroll axes.
+  // Keep the reader's position for the return from the native print preview.
+  let printPosition;
+  window.addEventListener('beforeprint', () => {
+    const page = standalone || document.querySelector('dialog[open] .case:not([hidden])');
+    const image = page?.querySelector('.capture.expanded');
+    printPosition = { y: scrollY, page, top: page?.scrollTop, image, left: image?.scrollLeft };
+  });
+  window.addEventListener('afterprint', () => {
+    if (!printPosition) return;
+    const { y, page, top, image, left } = printPosition;
+    printPosition = null;
+    requestAnimationFrame(() => {
+      if (image) image.scrollLeft = left;
+      if (page) page.scrollTop = top;
+      if (scrollY !== y) window.scrollTo({ top: y, behavior: 'instant' });
+    });
+  });
+
+  const examples = new Map();
+  const cases = [...document.querySelectorAll('.case')];
+  for (const article of cases) {
+    const progress = document.createElement('span');
+    progress.className = 'reading-progress';
+    progress.setAttribute('aria-hidden','true');
+    article.querySelector('.case-bar').append(progress);
+    setupZoom(article);
+    setupShare(article);
+    examples.set(article, setupExample(article));
+  }
+  if (standalone) {
+    const follow = () => examples.get(standalone)(location.hash.slice(1));
+    window.addEventListener('hashchange', follow);
+    if (location.hash) follow();
+    return;
+  }
+
   const nav = document.getElementById('nav');
   const menu = document.querySelector('.menu');
   const language = document.querySelector('header .language');
   const other = language.getAttribute('href');
-  const english = document.documentElement.lang === 'en';
-  const cases = [...document.querySelectorAll('.case')];
-  const sections = [...nav.querySelectorAll('a')].map(link => [link, document.querySelector(link.hash)]);
+  const sections = [...nav.querySelectorAll('a[href^="#"]')].map(link => [link, document.querySelector(link.hash)]);
   const homeTitle = document.title;
-  const pageURL = document.querySelector('link[rel=canonical]').href;
 
   function collapse() {
     menu.setAttribute('aria-expanded', 'false');
@@ -40,6 +242,9 @@
     const top = Math.min(205, window.innerHeight * .32);
     const end = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
     const current = end ? sections.at(-1) : sections.filter(([, el]) => el.getBoundingClientRect().top <= top).pop();
+    const visible = current?.[0].hash || '';
+    const next = other + visible;
+    if (language.getAttribute('href') !== next) language.setAttribute('href', next);
     for (const [link] of sections) {
       if (link === current?.[0]) {
         if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
@@ -71,80 +276,11 @@
     dialog.append(article);
     focusLink(article.id).setAttribute('aria-haspopup','dialog');
     article.querySelector('form').hidden = false;
-    // Keep the source interface readable on a phone. Its controls are on the right.
-    const zoom = article.querySelector('.zoom');
-    const capture = article.querySelector('.capture');
-    function expand(expanded) {
-      zoom.setAttribute('aria-expanded', String(expanded));
-      capture.classList.toggle('expanded', expanded);
-      if (expanded) {
-        capture.setAttribute('tabindex','0');
-        capture.scrollLeft = capture.scrollWidth;
-      } else {
-        capture.removeAttribute('tabindex');
-        capture.scrollLeft = 0;
-      }
-    }
-    zoom.hidden = false;
-    capture.classList.add('ready');
-    function toggleZoom(e) {
-      const opening = !capture.classList.contains('expanded');
-      expand(opening);
-      if (opening && e.detail === 0) capture.focus({preventScroll:true});
-      if (opening && capture.getBoundingClientRect().bottom > innerHeight - 50) {
-        capture.scrollIntoView({block:'center',behavior:'instant'});
-      }
-    }
-    zoom.addEventListener('click', toggleZoom);
-    capture.addEventListener('click', toggleZoom);
-    capture.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && capture.classList.contains('expanded')) {
-        e.preventDefault();
-        expand(false);
-        zoom.focus({preventScroll: true});
-      }
-    });
-
-    const share = article.querySelector('.share');
-    share.hidden = false;
-    share.setAttribute('aria-live','polite');
-    const caption = share.querySelector('span');
-    const label = caption.textContent;
-    let reset;
-    share.addEventListener('click', async () => {
-      const url = pageURL + '#' + article.id;
-      try {
-        await navigator.clipboard.writeText(url);
-        clearTimeout(reset);
-        article.querySelector('.copy-fallback')?.remove();
-        caption.textContent = english ? 'Copied' : '已复制';
-        share.classList.add('copied');
-        reset = setTimeout(() => {
-          caption.textContent = label;
-          share.classList.remove('copied');
-        }, 1800);
-      } catch {
-        // If clipboard access is unavailable, keep a selectable address.
-        let field = article.querySelector('.copy-fallback');
-        if (!field) {
-          field = document.createElement('input');
-          field.className = 'copy-fallback';
-          field.readOnly = true;
-          field.setAttribute('aria-label', english ? 'Case study link' : '案例链接');
-          article.querySelector('.reader').prepend(field);
-        }
-        field.value = url;
-        article.scrollTop = 0;
-        field.focus({preventScroll:true});
-        field.select();
-      }
-    });
   }
 
   function sync() {
     const article = toCase(location.hash);
-    const known = article || location.hash === '#brands' || sections.some(([a]) => a.hash === location.hash);
-    language.setAttribute('href', other + (known ? location.hash : ''));
+    track();
     if (!article) {
       document.documentElement.classList.remove('reading');
       if (dialog.open) dialog.close();
@@ -176,14 +312,24 @@
     dialog.setAttribute('aria-labelledby', title.id);
     document.documentElement.classList.add('reading');
     if (!dialog.open) dialog.showModal();
+    // The hidden print QR should be ready for Cmd/Ctrl+P only once a case is opened.
+    article.querySelector('.paper-address img')?.setAttribute('loading', 'eager');
     article.scrollTop = 0;
     title.focus({preventScroll:true});
+    const url = new URL(location.href);
+    const example = url.searchParams.get('example');
+    if (example && examples.get(article)(example)) {
+      url.searchParams.delete('example');
+      history.replaceState({...history.state, example, caseId:article.id}, '', url);
+    } else if (history.state?.caseId === article.id) {
+      examples.get(article)(history.state.example);
+    }
   }
 
   function exitCase(showList = false) {
     if (!lastCase) return;
     const link = initialLink || focusLink(lastCase.id);
-    if (!showList && history.state?.fromProjects) {
+    if (history.state?.fromProjects && (!showList || history.state.returnHash === '#projects')) {
       history.back();
       return;
     }
@@ -202,10 +348,10 @@
     } else if (toCase(link.hash)) {
       e.preventDefault();
       if (dialog.open) {
-        history.replaceState(history.state, '', link.hash);
+        history.replaceState({fromProjects:history.state?.fromProjects, returnHash:history.state?.returnHash}, '', link.hash);
       } else {
         initialLink = link;
-        history.pushState({fromProjects:true}, '', link.hash);
+        history.pushState({fromProjects:true, returnHash:location.hash}, '', link.hash);
       }
       sync();
     }

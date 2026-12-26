@@ -763,6 +763,7 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
   .foot .pdf,.to-top,.lead p,dialog,dialog::backdrop,main > .case { display: none !important }
   .mast { position: static; border: 0 }
   .bar { min-height: 0; display: flex; gap: 16px; padding-bottom: 6px; border-bottom: 1px solid var(--line) }
+  .bar:has(.menu:not([hidden])) { max-width: none; padding-inline: 0 }
   .wordmark { font-size: 21px; gap: 6px; min-height: 0 }
   .wordmark .mark { width: 30px; height: 30px }
   .print-link,.print-qr { display: flex; align-items: center }
@@ -807,9 +808,190 @@ html[lang="en"] .summary,html[lang="en"] .intro p,html[lang="en"] .lead p { text
   .film h3 .i { display: none }
   :lang(en) .film h3 { font-size: 13px; text-wrap: balance }
   .film small { display: none }
-  .foot { margin-top: 19px; padding-top: 12px; min-height: 0; gap: 25px }
-  .foot .wordmark { font-size: 15px; letter-spacing: -.04em }
+  .foot { display: flex; margin-top: 16px; padding-block: 10px 0; min-height: 0; gap: 22px; break-inside: avoid }
+  .foot .wordmark { margin-right: auto; font-size: 15px; letter-spacing: -.04em }
   .foot .wordmark .mark { display: none }
-  .foot .place,.foot .social { font-size: 13px; min-height: 0 }
+  .foot .place,.foot .social { margin: 0; font-size: 13px; min-height: 0 }
   .foot .social { color: var(--blue) }
+}
+/* The handout is available from the masthead in the reader's language. */
+.bar .menu-file { display: none }
+.file-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; gap: .38rem }
+.file-link .i { width: 1.3rem; height: 1.3rem }
+.file-link:hover { color: var(--blue) }
+@media screen {
+  @container (max-width: 60rem) {
+    .bar .file-link { font-size: .87rem; letter-spacing: .012em }
+    .bar .file-link .i { display: none }
+  }
+  @container (min-width: 39.01rem) and (max-width: 60rem) {
+    .bar nav { transform: none; position: static }
+    .bar .utilities { gap: .4rem }
+  }
+  @container (max-width: 17.5rem) {
+    .bar:has(.menu:not([hidden])) .utilities .file-link { display: none }
+    .bar:has(.menu[aria-expanded=true]) .menu-file {
+      display: flex; gap: .38em; flex-wrap: wrap;
+      margin-top: .15rem; border-top: 1px solid var(--line); padding-block: .45rem;
+    }
+    .menu-file small { color: var(--muted); font-size: .75em }
+  }
+}
+
+/* The reader's bottom rule tracks the scroll position without a script loop. */
+.reading-progress { display: none }
+.case-bar .copy-fallback {
+  position: absolute; inset: 100% .6rem auto; width: calc(100% - 1.2rem);
+  background: var(--paper); color: var(--ink); font: 1rem/1.5 var(--body);
+  border-color: var(--line); box-shadow: 0 .5rem 1.2rem #05143122;
+}
+.case-bar .share.copied { color: var(--accent) }
+.share.copied .i-link,.share:not(.copied) .i-check { display: none }
+.share .i-check { stroke-width: 2.5 }
+@container (min-width: 21.51rem) {
+  .case-bar button.share { min-width: 6.28em; white-space: nowrap }
+}
+.capture.ready img { user-select: none; -webkit-user-drag: none }
+@media (pointer: fine) {
+  .capture.expanded img { cursor: grab }
+  .capture.expanded:active img { cursor: grabbing }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes reading-progress { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+    .case-bar .reading-progress {
+      display: block; position: absolute; inset: auto 0 -1px; height: 2px;
+      transform-origin: left; pointer-events: none; background: var(--accent);
+      animation: reading-progress linear both;
+      animation-timeline: scroll(nearest block);
+    }
+  }
+}
+/* Linked stories reuse the same text, figures and examples as the in-page reader. */
+.story-page { margin: 0 auto; max-width: 51rem; color: var(--ink) }
+.story-page .case-bar { padding-inline: var(--space); gap: 1.4rem; min-height: min(4.55rem,82px) }
+.story-page .case-bar .wordmark {
+  margin-right: auto; font: 800 1.36rem/1 Manrope,sans-serif;
+  letter-spacing: -.055em; gap: .4rem; white-space: nowrap;
+}
+.story-page .wordmark .mark { width: 2rem; height: 2rem }
+.story-page .reader h1 {
+  color: var(--ink); font: 780 clamp(1.85rem,3.18vw,2.5rem)/1.34 var(--title);
+  margin: .45rem 0 1.12rem -.025em; letter-spacing: -.033em;
+}
+.story-page:lang(en) .reader h1 { letter-spacing: -.043em; line-height: 1.2 }
+.story-page .reader h1 span { white-space: nowrap }
+.story-page .reader h2 {
+  font-size: 1.36rem; font-weight: 725; letter-spacing: -.025em; line-height: 1.42;
+  margin: 2.02rem 0 .56rem; text-wrap: pretty
+}
+.story-page .reader { padding-top: 2.85rem }
+.story-page .reader .label { font-size: 1.25rem }
+.story-page .reader figure { margin-top: 1.5rem }
+.story-page .reader .capture { border: 1px solid var(--line); outline: none }
+.story-page .capture.expanded:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+.story-page .case-bar .file-link { font-size: .92rem; font-weight: 660; gap: .3rem }
+.story-page .case-bar a:hover,.story-page .end-links a:hover { color: var(--blue) }
+.end-links { display: flex; flex-wrap: wrap; gap: .45rem 1.6rem; align-items: center; padding: 1rem var(--space) 2rem; border-top: 1px solid var(--line) }
+.end-links .back { margin-right: auto }
+.end-links a { display: flex; align-items: center; gap: .4rem; font: 640 .95rem/1.4 Manrope, var(--body); min-height: 44px; color: var(--text) }
+.end-links .back .i { width: 1.14rem; height: 1.14rem }
+@media screen and (max-width: 40rem) {
+  .story-page .case-bar { gap: .7rem; min-height: min(3.75rem,76px); padding: max(.44rem,env(safe-area-inset-top)) var(--space) .45rem }
+  .story-page .case-bar .wordmark { font-size: 1.21rem; gap: .25rem }
+  .story-page .wordmark .mark { width: 1.78rem; height: 1.78rem }
+  .story-page .case-bar .file-link { font-size: .86rem }
+  .story-page .case-bar .file-link .i { display: none }
+  .story-page .reader { padding-top: 1.42rem }
+  .story-page .reader .label { font-size: 1.14rem }
+  .story-page .reader h1 { font-size: clamp(1.47rem,6.35vw,1.9rem); line-height: 1.42; margin: .46rem 0 .86rem; text-wrap: balance }
+  .story-page .reader h2 { font-size: 1.2rem; margin-top: 1.5rem }
+  .story-page .reader figure { margin-top: 1.2rem }
+  .end-links { padding-block: .8rem max(1.1rem,env(safe-area-inset-bottom)); gap: .3rem 1rem }
+  .end-links a { font-size: .875rem }
+}
+@media screen {
+  @container (max-width: 28rem) {
+    .story-page .case-bar { gap: .69rem }
+    .story-page .case-bar .file-link .i { display: none }
+    .story-page .case-bar .case-language .i { display: none }
+  }
+  @container (max-width: 24rem) {
+    .story-page .reader h1 span { white-space: normal }
+    .story-page .case-bar { gap: .38rem }
+    .story-page .case-bar .wordmark { font-size: min(1.21rem,5.5vw) }
+    .story-page .wordmark .mark { width: min(1.85rem,8vw) }
+    .end-links .back .i,.end-links .i-out { display: none }
+  }
+  @container (max-width: 21.5rem) {
+    .story-page .case-bar .share { min-width: 44px }
+    .story-page .case-bar .share span { position: absolute; clip-path: inset(50%); overflow: hidden; white-space: nowrap; width: 1px; height: 1px }
+  }
+  @container (max-width: 18rem) {
+    .story-page .case-bar { gap: .25rem; padding-inline: .55rem }
+    .story-page .case-bar .file-link { display: none }
+    .end-links .back { width: 100% }
+  }
+  @container (max-width: 14rem) {
+    .story-page .wordmark .mark { display: none }
+    .story-page .case-bar { padding-inline: .35rem }
+  }
+}
+/* A single printable case, including the alternatives hidden by the live controls. */
+@media screen {
+  .paper-option,.case .case-bar .paper-address,article.case .case-bar .wordmark,article.case .end-links { display: none }
+}
+@media print {
+  /* Print just the current case, whether opened directly or in the reader. */
+  html.reading body > :not(dialog) { display: none !important }
+  html.reading dialog[open] {
+    display: block !important; position: static; width: 100%; height: auto; margin: 0;
+    max-width: none; max-height: none; overflow: visible; border-radius: 0; box-shadow: none
+  }
+  dialog[open] > .case { max-height: none; overflow: visible }
+  @supports selector(body:has(.case:target)) {
+    body:has(main > .case:target) > :not(main),
+    main:has(> .case:target) > :not(.case:target) { display: none !important }
+    main > .case:target { display: block !important; margin: 0 }
+  }
+  .case { width: 100%; max-width: none }
+  .case .case-bar { position: static; min-height: 0; padding: 0 0 5px }
+  .case .case-bar > :not(.wordmark,.paper-address),.case .zoom,.case .copy-fallback,
+  .case .choices,.case .pan-hint,.case .next,.case .on-screen,
+  .case .outcome strong .i,.case .example legend { display: none !important }
+  .case .case-bar .paper-address { display: flex; align-items: center; gap: 13px; font-size: 13px; color: var(--blue) }
+  .case .case-bar .wordmark { display: flex; margin-right: auto; font: 800 21px/1 Manrope,sans-serif; gap: .4rem; letter-spacing: -.055em }
+  .case .wordmark .mark { width: 2rem; height: 2rem }
+  .case .reader { padding: 15px 0 0; font-size: 13.5px; line-height: 1.56 }
+  .case .case-header { display: grid; grid-template-columns: 1fr auto; align-items: center; margin-bottom: 10px }
+  .case .reader .label { grid-area: 1 / 1; font-size: 20px }
+  .case .impact { grid-area: 1 / 2; font-size: 16px }
+  .case .case-header :is(h1,h2) { line-height: 1.31; grid-column: 1 / -1; font-size: 25px; margin: 7px 0; letter-spacing: -.022em }
+  .case .role { grid-column: 1 / -1; margin: 0; font-size: 13px }
+  .case .reader figure { max-width: 488px; margin: 12px auto }
+  .case .reader > p,.case .story > p { text-wrap: pretty }
+  .case:lang(zh) .reader > p { max-width: 44em }
+  .case:lang(zh) .reader { font-size: 14px; line-height: 1.63 }
+  .case.aimcodes:lang(en) .reader figure { max-width: 441px; margin-block: 10px }
+  .case.picknewai .reader figure { max-width: 565px; margin-block: 15px }
+  .case.picknewai .example .outcome { padding-block: 10px }
+  .case .reader figure,.case .reader .outcome,.case .reader .resources { break-inside: avoid }
+  .case .story :is(h2,h3) { line-height: 1.42; font-size: 17px; break-after: avoid; margin: 12px 0 4px }
+  .case .reader .capture img { width: 100%; margin: 0 }
+  .case .reader .caption { display: inline }
+  .case figcaption { justify-content: center; font-size: 11.5px; margin-top: 4px }
+  .case .example { padding: 7px 14px; margin: 8px 0 }
+  .case .example .outcome {
+    display: grid !important; grid-template-columns: 138px 1fr auto; gap: 14px;
+    margin: 0; padding: 6px 0; clear: both; align-items: center; line-height: 1.5; font-size: 12.8px
+  }
+  .case .outcome + .outcome { border-top: 1px solid var(--line) }
+  .case .outcome strong { display: block; color: var(--accent) }
+  .case .paper-option { display: block; color: var(--ink); font-weight: 620 }
+  .case .outcome p { margin: 0 }
+  .case .outcome a { min-height: 0; white-space: nowrap; font-size: 12px }
+  .case .reader .resources { margin: 10px 0 }
+  .case .end-links { display: flex; padding: 8px 0 0 }
+  .case .paper-back { margin-right: auto }
+  .case .end-links a { min-height: 0 }
 }
