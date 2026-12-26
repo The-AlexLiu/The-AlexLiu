@@ -6,17 +6,17 @@
 
 ## 代表项目
 
-<a href="https://the-alexliu.github.io/The-AlexLiu/#aimcodes"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small-night.jpg"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-night.jpg"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small.jpg"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes.jpg" width="100%" alt="AimCodes · 从搜索到复制准星 · 体验案例"></picture></a>
+<a href="https://the-alexliu.github.io/The-AlexLiu/aimcodes/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small-night.jpg"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-night.jpg"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small.jpg"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes.jpg" width="100%" alt="AimCodes · 从搜索到复制准星 · 体验案例"></picture></a>
 
 **月新增用户 10,000+**<br>我把准星预览、换色和代码复制放在同一页。发现日本已有自然搜索流量后，我增加了日语版。
 
-[AimCodes 案例](https://the-alexliu.github.io/The-AlexLiu/#aimcodes) · [设计记录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md) · [打开网站](https://aimcodes.com/zh-cn/)
+[AimCodes 案例](https://the-alexliu.github.io/The-AlexLiu/aimcodes/) · [设计记录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md) · [打开网站](https://aimcodes.com/zh-cn/)
 
-<a href="https://the-alexliu.github.io/The-AlexLiu/#picknewai"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small-night.jpg"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-night.jpg"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small.jpg"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai.jpg" width="100%" alt="PickNewAI · 一个套餐，两种入口 · 体验案例"></picture></a>
+<a href="https://the-alexliu.github.io/The-AlexLiu/picknewai/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small-night.jpg"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-night.jpg"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small.jpg"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai.jpg" width="100%" alt="PickNewAI · 一个套餐，两种入口 · 体验案例"></picture></a>
 
 **项目成交额 ¥10,000+**<br>我把 ChatGPT 续费和到期恢复分成两个入口，用 UTM 追踪用户从哪里进入商城。
 
-[PickNewAI 案例](https://the-alexliu.github.io/The-AlexLiu/#picknewai) · [设计记录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md) · [打开网站](https://picknewai.com/)
+[PickNewAI 案例](https://the-alexliu.github.io/The-AlexLiu/picknewai/) · [设计记录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md) · [打开网站](https://picknewai.com/)
 
 ## 曾服务的品牌
 
