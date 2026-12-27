@@ -1,14 +1,14 @@
 <a href="https://the-alexliu.github.io/The-AlexLiu/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small-night.png"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-night.png"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small.png"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover.png" width="100%" alt="Alex Liu · 海外增长运营 · 打开网页版作品集"></picture></a>
 
-[**作品集 ↗**](https://the-alexliu.github.io/The-AlexLiu/) · [English](https://the-alexliu.github.io/The-AlexLiu/en/) · [PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=4)
+[**作品集 ↗**](https://the-alexliu.github.io/The-AlexLiu/) · [English](https://the-alexliu.github.io/The-AlexLiu/en/) · [PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=5)
 
-我带团队做品牌独立站增长，也从搜索词里找需求，做自己的产品。
+我带团队做品牌独立站增长。
 
 ## 精选项目
 
 <p align="center">
-  <a href="https://the-alexliu.github.io/The-AlexLiu/aimcodes/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small-night.jpg?v=3"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-night.jpg?v=3"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small.jpg?v=3"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes.jpg?v=3" width="49%" alt="AimCodes · 月新增用户 10,000+ · 查看案例"></picture></a>
-  <picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small-night.jpg?v=3"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-night.jpg?v=3"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small.jpg?v=3"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai.jpg?v=3" width="49%" alt="PickNewAI · 项目成交额（GMV）¥10,000+"></picture>
+  <a href="https://aimcodes.com/zh-cn/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small-night.jpg?v=4"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-night.jpg?v=4"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small.jpg?v=4"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes.jpg?v=4" width="49%" alt="AimCodes · 月新增用户 10,000+ · 访问官网"></picture></a>
+  <a href="https://picknewai.com/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small-night.jpg?v=4"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-night.jpg?v=4"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small.jpg?v=4"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai.jpg?v=4" width="49%" alt="PickNewAI · 项目成交额（GMV）¥10,000+ · 访问官网"></picture></a>
 </p>
 
 ## 曾服务的品牌
@@ -47,4 +47,4 @@ GMV 同比 **+511%**　·　ROAS 同比 **+41%**
 
 ---
 
-[LinkedIn](https://www.linkedin.com/in/the-alexliu/) · [中文 PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=4) · [English PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio-en.pdf?v=4)
+[LinkedIn](https://www.linkedin.com/in/the-alexliu/) · [中文 PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=5) · [English PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio-en.pdf?v=5)

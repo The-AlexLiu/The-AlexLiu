@@ -29,6 +29,9 @@ for (const lang of ['zh-CN','en']) {
   const targetUrl = base + prefix + '#picknewai';
   const metric = take(home, /<p class="result" id="result-picknewai">([\s\S]*?)<\/p>/);
   const result = 'PickNewAI · ' + escape(plain(metric).replace(/\s+/g, ' '));
+  const icons = [...home.matchAll(/<link rel="icon"[^>]+>/g)]
+    .map(([tag]) => tag.replace('href="', 'href="../'))
+    .join('\n  ');
   const bridge = `<!DOCTYPE html>
 <html lang="${lang}">
 <head>
@@ -37,6 +40,7 @@ for (const lang of ['zh-CN','en']) {
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <title>${result} · Alex Liu</title>
+  ${icons}
   <link rel="canonical" href="${targetUrl}">
   <meta property="og:title" content="${result}">
   <meta property="og:url" content="${targetUrl}">

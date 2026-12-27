@@ -126,8 +126,7 @@ h2 { font-size: clamp(1.7rem,2.65vw,2.44rem); letter-spacing: -.034em; font-weig
 .project-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem }
 .project h3,.value { font: 790 clamp(1.54rem,2.35vw,2.1rem)/1.22 Manrope,sans-serif; letter-spacing: -.052em }
 .project h3 { display: flex; align-items: center; gap: .32em }
-.read { display: inline-flex; color: var(--accent); font-size: .73em }
-.read .i { width: 1em; height: 1em; stroke-width: 2 }
+.project h3 .i-out { flex: none; color: var(--accent); font-size: .73em }
 .result { display: flex; flex-direction: column-reverse; gap: .23rem; text-align: right }
 .result > :first-child { font-size: .875rem; font-weight: 550; line-height: 1.47; color: var(--muted); text-wrap: balance }
 .value { color: var(--accent); white-space: nowrap; font-weight: 755; letter-spacing: -.048em }
@@ -177,7 +176,6 @@ h2 { font-size: clamp(1.7rem,2.65vw,2.44rem); letter-spacing: -.034em; font-weig
   .github:hover,.button:hover { background: var(--deep); box-shadow: 0 .4rem 1.125rem -.25rem #124ff538 }
   .project-card:hover { border-color: color-mix(in srgb, var(--accent) 35%, transparent) }
   .project-card:hover .window { transform: translateY(-5px) }
-  .case-link:hover .i-arrow { transform: translateX(4px) }
   a:hover .i-out { transform: translate(2px,-2px) }
   .button:hover .i-down { transform: translateY(3px) }
 }
@@ -572,7 +570,6 @@ html[lang="en"] .intro p { text-wrap: balance }
     .intro .hello { gap: min(.5rem, 2vw) }
     .intro .hello img { width: min(2rem, 9vw) }
     .hero .world { width: 37%; right: -3% }
-    .intro p br { display: none }
     .intro p { text-wrap: balance }
     figcaption { flex-wrap: wrap; gap: .3rem }
     .case-bar .share { min-width: 44px }
@@ -982,30 +979,4 @@ html[lang="en"] .intro p { text-wrap: balance }
   html[lang="en"] .world { width: 196px }
   html[lang="en"] .hero { padding-block: 2px }
   .figures dt:lang(en) { font-size: 10.8px }
-}
-
-/* The second card opens the screenshot locally, without leaving the portfolio. */
-.preview-trigger { cursor: zoom-in }
-.screenshot:not([open]) { display: none }
-@media screen {
-  html:has(.screenshot[open]) { overflow: hidden; scrollbar-gutter: stable }
-  .screenshot {
-    width: min(70rem,calc(100vw - 1.5rem),165vh);
-    width: min(70rem,calc(100vw - 1.5rem),165dvh);
-    max-height: 94vh; max-height: 94dvh; height: fit-content; margin: auto; overflow: visible;
-    background: transparent; outline: none; box-shadow: none; border-radius: 0
-  }
-  .screenshot form { display: flex; justify-content: flex-end; margin-bottom: .5rem }
-  .screenshot .dismiss {
-    display: grid; place-items: center; width: 44px; height: 44px; background: var(--paper);
-    color: var(--ink); border-radius: 50%; box-shadow: 0 2px 14px #030c241a
-  }
-  .screenshot .dismiss:hover { color: var(--blue) }
-  .screenshot .dismiss .i { width: 21px; height: 21px }
-  .screenshot::backdrop { background: #040b19c7 }
-  .image-scroll { overflow: auto; max-height: calc(92vh - 54px); max-height: calc(92dvh - 54px); overscroll-behavior: contain; border-radius: min(2.8vw,1rem); background: white }
-  .image-scale { display: block; width: 100%; cursor: zoom-in }
-  .image-scale[aria-pressed=true] { width: min(245%,90rem); min-width: 100%; cursor: zoom-out }
-  .image-scale:focus-visible { outline-offset: -4px }
-  .image-scale img { width: 100%; height: auto }
 }

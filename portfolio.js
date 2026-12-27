@@ -274,46 +274,13 @@
 
   const dialog = document.createElement('dialog');
   if (!dialog.showModal) return;
-  // Only the screenshot is enlarged. Keep the project result and URL unchanged.
-  const preview = document.getElementById('product-image');
-  const opener = document.querySelector('.preview-trigger');
-  if (preview && opener) {
-    const scale = preview.querySelector('.image-scale');
-    const panel = preview.querySelector('.image-scroll');
-    opener.setAttribute('aria-haspopup', 'dialog');
-    opener.setAttribute('aria-controls', preview.id);
-    opener.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      preview.showModal();
-      panel.scrollTo(0, 0);
-    });
-    scale.addEventListener('click', event => {
-      const box = scale.getBoundingClientRect();
-      const x = event.detail ? (event.clientX - box.left) / box.width : .5;
-      const y = event.detail ? (event.clientY - box.top) / box.height : .5;
-      const enlarge = scale.getAttribute('aria-pressed') !== 'true';
-      scale.setAttribute('aria-pressed', String(enlarge));
-      panel.scrollLeft = enlarge ? panel.scrollWidth * x - panel.clientWidth / 2 : 0;
-      panel.scrollTop = enlarge ? panel.scrollHeight * y - panel.clientHeight / 2 : 0;
-    });
-    preview.addEventListener('click', event => {
-      if (event.target === preview || event.target.tagName === 'FORM') preview.close();
-    });
-    preview.addEventListener('close', () => {
-      scale.setAttribute('aria-pressed', 'false');
-      opener.focus({preventScroll: true});
-    });
-  }
-
-  const focusLink = slug => document.querySelector('.case-link[href="#' + slug + '"]');
+  // Keep the reader available for existing case bookmarks. The project cards are plain links.
+  const focusLink = slug => document.querySelector('.project.' + CSS.escape(slug) + ' .project-card');
   const toCase = hash => cases.find(item => '#' + item.id === hash);
-  let initialLink;
   let lastCase;
   document.body.append(dialog);
   for (const article of cases) {
     dialog.append(article);
-    focusLink(article.id).setAttribute('aria-haspopup','dialog');
     article.querySelector('form').hidden = false;
   }
 
@@ -325,8 +292,8 @@
       if (dialog.open) dialog.close();
       if (lastCase) {
         document.title = homeTitle;
-        const origin = initialLink;
-        initialLink = lastCase = null;
+        const origin = focusLink(lastCase.id);
+        lastCase = null;
         if (origin) {
           origin.focus({preventScroll:true});
           requestAnimationFrame(() => {
@@ -365,32 +332,12 @@
     }
   }
 
-  function exitCase(showList = false) {
+  function exitCase() {
     if (!lastCase) return;
-    const link = initialLink || focusLink(lastCase.id);
-    if (history.state?.fromProjects && (!showList || history.state.returnHash === '#projects')) {
-      history.back();
-      return;
-    }
     history.replaceState(null, '', '#projects');
     sync();
     document.getElementById('projects').scrollIntoView({behavior:'instant'});
-    link.focus({preventScroll:true});
   }
-  document.addEventListener('click', e => {
-    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = e.target.closest('.case-link, .back');
-    if (!link) return;
-    if (link.classList.contains('back')) {
-      e.preventDefault();
-      exitCase(true);
-    } else if (toCase(link.hash)) {
-      e.preventDefault();
-      initialLink = link;
-      history.pushState({fromProjects:true, returnHash:location.hash}, '', link.hash);
-      sync();
-    }
-  });
   dialog.addEventListener('cancel', e => {
     e.preventDefault();
     exitCase();
@@ -400,6 +347,12 @@
     exitCase();
   });
   dialog.addEventListener('click', e => {
+    if (e.target.closest('.back')) {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      exitCase();
+      return;
+    }
     if (e.target !== dialog) return;
     const b = dialog.getBoundingClientRect();
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) exitCase();
