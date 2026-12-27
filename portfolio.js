@@ -17,7 +17,7 @@
       image.classList.toggle('expanded', open);
       if (open) {
         image.setAttribute('tabindex', '0');
-        // Both product screenshots show the key controls on the right.
+        // The AimCodes screenshot shows the key controls on the right.
         image.scrollLeft = image.scrollWidth;
       } else {
         image.removeAttribute('tabindex');
@@ -274,6 +274,38 @@
 
   const dialog = document.createElement('dialog');
   if (!dialog.showModal) return;
+  // Only the screenshot is enlarged. Keep the project result and URL unchanged.
+  const preview = document.getElementById('product-image');
+  const opener = document.querySelector('.preview-trigger');
+  if (preview && opener) {
+    const scale = preview.querySelector('.image-scale');
+    const panel = preview.querySelector('.image-scroll');
+    opener.setAttribute('aria-haspopup', 'dialog');
+    opener.setAttribute('aria-controls', preview.id);
+    opener.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preview.showModal();
+      panel.scrollTo(0, 0);
+    });
+    scale.addEventListener('click', event => {
+      const box = scale.getBoundingClientRect();
+      const x = event.detail ? (event.clientX - box.left) / box.width : .5;
+      const y = event.detail ? (event.clientY - box.top) / box.height : .5;
+      const enlarge = scale.getAttribute('aria-pressed') !== 'true';
+      scale.setAttribute('aria-pressed', String(enlarge));
+      panel.scrollLeft = enlarge ? panel.scrollWidth * x - panel.clientWidth / 2 : 0;
+      panel.scrollTop = enlarge ? panel.scrollHeight * y - panel.clientHeight / 2 : 0;
+    });
+    preview.addEventListener('click', event => {
+      if (event.target === preview || event.target.tagName === 'FORM') preview.close();
+    });
+    preview.addEventListener('close', () => {
+      scale.setAttribute('aria-pressed', 'false');
+      opener.focus({preventScroll: true});
+    });
+  }
+
   const focusLink = slug => document.querySelector('.case-link[href="#' + slug + '"]');
   const toCase = hash => cases.find(item => '#' + item.id === hash);
   let initialLink;
