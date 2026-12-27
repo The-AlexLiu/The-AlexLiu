@@ -1,34 +1,42 @@
 <a href="https://the-alexliu.github.io/The-AlexLiu/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small-night.png"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-night.png"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small.png"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover.png" width="100%" alt="Alex Liu · 海外增长运营 · 打开网页版作品集"></picture></a>
 
-[**作品集 ↗**](https://the-alexliu.github.io/The-AlexLiu/) · [English](https://the-alexliu.github.io/The-AlexLiu/en/) · [PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf) · [项目目录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio)
+[**作品集 ↗**](https://the-alexliu.github.io/The-AlexLiu/) · [English](https://the-alexliu.github.io/The-AlexLiu/en/) · [PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=3)
 
-我负责品牌独立站的海外增长，此前做过平台用户增长和代理商广告投放。
+我带团队做品牌独立站增长，也从搜索词里找需求，做自己的产品。
 
 ## 代表项目
 
 <a href="https://the-alexliu.github.io/The-AlexLiu/aimcodes/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small-night.jpg"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-night.jpg"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes-small.jpg"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-aimcodes.jpg" width="100%" alt="AimCodes · 从搜索到复制准星 · 体验案例"></picture></a>
 
-**月新增用户 10,000+**<br>我把准星预览、换色和代码复制放在同一页。发现日本已有自然搜索流量后，我增加了日语版。
+**月新增用户 10,000+**<br>我把准星预览、调色和复制放在同一页。发现日本也有搜索流量后，我加了日语版。
 
 [AimCodes 案例](https://the-alexliu.github.io/The-AlexLiu/aimcodes/) · [设计记录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/aimcodes.md) · [打开网站](https://aimcodes.com/zh-cn/)
 
-<a href="https://the-alexliu.github.io/The-AlexLiu/picknewai/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small-night.jpg"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-night.jpg"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small.jpg"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai.jpg" width="100%" alt="PickNewAI · 一个套餐，两种入口 · 体验案例"></picture></a>
-
-**项目成交额 ¥10,000+**<br>我把 ChatGPT 续费和到期恢复分成两个入口，用 UTM 追踪用户从哪里进入商城。
-
-[PickNewAI 案例](https://the-alexliu.github.io/The-AlexLiu/picknewai/) · [设计记录](https://github.com/The-AlexLiu/Growth-Operations-Portfolio/blob/main/case-studies/picknewai.md) · [打开网站](https://picknewai.com/)
+<picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small-night.jpg?v=2"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-night.jpg?v=2"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai-small.jpg?v=2"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/case-picknewai.jpg?v=2" width="100%" alt="PickNewAI · 项目成交额（GMV）¥10,000+"></picture>
 
 ## 曾服务的品牌
 
 <a href="https://the-alexliu.github.io/The-AlexLiu/#brands"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/client-strip-small-night.png"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/client-strip-night.png"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/client-strip-small.png"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/client-strip.png" width="100%" alt="安克创新、韶音科技、追觅科技、Robosen、黑白调、望圆科技、致欧家居、杭州巨星"></picture></a>
 
-## 广告投放与分析
+## 增长经历
 
-**账户结构**　[Google Ads](https://github.com/The-AlexLiu/Google-Ads-Account-Structure-Playbook) · [Meta Ads](https://github.com/The-AlexLiu/Meta-Ads-Account-Structure-Playbook)
+### INIA
 
-**转化诊断**　[素材衰退](https://github.com/The-AlexLiu/Creative-Fatigue-Management-Playbook) · [落地页](https://github.com/The-AlexLiu/Landing-Page-Diagnosis-Playbook)
+Google 渠道 · 2026 年 11 月（含黑五网一）<br>
+GMV 同比 **+511%**　·　ROAS 同比 **+41%**<br>
+我带领 2 名投手负责独立站增长，用 Codex 自动生成报表、批量创建广告和剪辑素材。
 
-**数据核对**　[查询工具](https://github.com/The-AlexLiu/Growth-Data-Reader-Skill) · [投放手册](https://github.com/The-AlexLiu/Growth-Operations-Portfolio#广告投放)
+### Omnicom · Flywheel
+
+品牌出海 · 北美、欧洲和拉美<br>
+月均广告花费 **¥300万+**　·　团队规模 **3人**<br>
+我主导安克创新、韶音、追觅等品牌的增长项目，带队制定获客策略、分配预算、测试素材。
+
+### OPPO · Qpon
+
+印尼市场 · 本地生活 App<br>
+峰值日活 **60万+**　·　获客成本 **≤ US$1.50**<br>
+我从实习生转为用户增长经理，负责获客和用户召回。项目日均 GMV 达 50 万元。
 
 ## 内容策划与制作
 
@@ -45,4 +53,4 @@
 
 ---
 
-[LinkedIn](https://www.linkedin.com/in/the-alexliu/) · [中文 PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf) · [English PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio-en.pdf)
+[LinkedIn](https://www.linkedin.com/in/the-alexliu/) · [中文 PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=3) · [English PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio-en.pdf?v=3)

@@ -205,6 +205,11 @@
     return;
   }
 
+  // Older bookmarks should land on the relevant section in either language.
+  if (location.hash === '#analysis') {
+    history.replaceState(null, '', '#experience');
+    document.getElementById('experience').scrollIntoView({behavior:'instant'});
+  }
   const nav = document.getElementById('nav');
   const menu = document.querySelector('.menu');
   const language = document.querySelector('header .language');
@@ -243,7 +248,9 @@
     const end = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
     const current = end ? sections.at(-1) : sections.filter(([, el]) => el.getBoundingClientRect().top <= top).pop();
     const visible = current?.[0].hash || '';
-    const next = other + visible;
+    const result = document.getElementById('picknewai');
+    const rect = location.hash === '#picknewai' ? result?.getBoundingClientRect() : null;
+    const next = other + (rect && rect.top < innerHeight && rect.bottom > 0 ? '#picknewai' : visible);
     if (language.getAttribute('href') !== next) language.setAttribute('href', next);
     for (const [link] of sections) {
       if (link === current?.[0]) {
@@ -340,19 +347,15 @@
   }
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const link = e.target.closest('.case-link, .next, .back');
+    const link = e.target.closest('.case-link, .back');
     if (!link) return;
     if (link.classList.contains('back')) {
       e.preventDefault();
       exitCase(true);
     } else if (toCase(link.hash)) {
       e.preventDefault();
-      if (dialog.open) {
-        history.replaceState({fromProjects:history.state?.fromProjects, returnHash:history.state?.returnHash}, '', link.hash);
-      } else {
-        initialLink = link;
-        history.pushState({fromProjects:true, returnHash:location.hash}, '', link.hash);
-      }
+      initialLink = link;
+      history.pushState({fromProjects:true, returnHash:location.hash}, '', link.hash);
       sync();
     }
   });

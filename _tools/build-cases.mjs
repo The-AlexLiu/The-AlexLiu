@@ -1,4 +1,4 @@
-// After editing either portfolio run node _tools/build-cases.mjs.
+// After editing either homepage run node _tools/build-cases.mjs.
 // The shareable articles and their metadata come from the bilingual homepage files.
 // Pass --check to detect content drift without modifying any files.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -9,10 +9,6 @@ const summary = {
   aimcodes: [
     '月新增用户超过 1 万。选择一个搜索词，看看我如何把玩家带到选手页、样式合集或操作指南。',
     'Over 10,000 new users a month. Try a query to see how I matched players with a profile, a collection or a guide.'
-  ],
-  picknewai: [
-    '项目成交额超过人民币 1 万元。试着切换订阅状态，看看我如何区分续费和到期恢复。',
-    'Over CNY 10,000 in project GMV. Switch subscription status to see how I separated renewals and reactivations.'
   ]
 };
 function take(text,pattern) {
@@ -28,6 +24,37 @@ for (const lang of ['zh-CN','en']) {
   const prefix = en ? 'en/' : '';
   const folder = new URL(prefix,root);
   const home = readFileSync(new URL('index.html',folder),'utf8');
+  // Old shared links point to the one result on the portfolio, including without JS.
+  const legacy = new URL('picknewai/index.html', folder);
+  const targetUrl = base + prefix + '#picknewai';
+  const metric = take(home, /<p class="result" id="result-picknewai">([\s\S]*?)<\/p>/);
+  const result = 'PickNewAI · ' + escape(plain(metric).replace(/\s+/g, ' '));
+  const bridge = `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>${result} · Alex Liu</title>
+  <link rel="canonical" href="${targetUrl}">
+  <meta property="og:title" content="${result}">
+  <meta property="og:url" content="${targetUrl}">
+  <meta property="og:image" content="${base}assets/featured/picknewai${en ? '-en' : ''}-share.jpg?v=2">
+  <meta property="og:image:alt" content="${result}">
+  <meta http-equiv="refresh" content="0;url=../#picknewai">
+</head>
+<body>
+  <main><h1><a href="../#picknewai">${result}</a></h1></main>
+</body>
+</html>
+`;
+  if (checking) {
+    if (readFileSync(legacy, 'utf8') !== bridge) throw Error('Outdated link to ' + targetUrl);
+  } else {
+    mkdirSync(new URL('.', legacy), {recursive: true});
+    writeFileSync(legacy, bridge);
+  }
   for (const slug of Object.keys(summary)) {
     const cnUrl = base + slug + '/';
     const enUrl = base + 'en/' + slug + '/';
@@ -52,10 +79,8 @@ for (const lang of ['zh-CN','en']) {
     if (!labels.length || JSON.stringify(labels) !== JSON.stringify(printed)) throw Error('Unmatched example '+slug);
     const body = assets(take(art,/((?:<div class="reader">)[\s\S]*?)\s*<\/article>/))
       .replace(/<(\/?)h2/g, '<$1h1').replace(/<(\/?)h3/g, '<$1h2')
-      .replace('class="paper-back"', 'class="back"')
-      .replace(base+prefix+'#projects', '../#projects')
-      .replace('loading="lazy"', 'fetchpriority="high"')
-      .replace(/href="#(aimcodes|picknewai)"/, 'href="../$1/"');
+      .replace('href="#projects"', 'href="../#projects"')
+      .replace('loading="lazy"', 'fetchpriority="high"');
     const data = {
       '@context':'https://schema.org','@type':'Article',url, inLanguage:lang, headline, description:desc,
       image:card, author:{'@type':'Person','@id':base+'#alex-liu',name:'Alex Liu',url:base+prefix}
