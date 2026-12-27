@@ -1,8 +1,6 @@
-<a href="https://the-alexliu.github.io/The-AlexLiu/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small-night.png"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-night.png"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small.png"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover.png" width="100%" alt="Alex Liu · 海外增长运营 · 打开网页版作品集"></picture></a>
+<a href="https://the-alexliu.github.io/The-AlexLiu/"><picture><source media="(prefers-color-scheme: dark) and (max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small-night.png?v=2"><source media="(prefers-color-scheme: dark)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-night.png?v=2"><source media="(max-width: 940px)" srcset="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover-small.png?v=2"><img src="https://the-alexliu.github.io/The-AlexLiu/assets/profile/cover.png?v=2" width="100%" alt="Alex Liu · 海外增长运营 · 打开网页版作品集"></picture></a>
 
-[**作品集 ↗**](https://the-alexliu.github.io/The-AlexLiu/) · [English](https://the-alexliu.github.io/The-AlexLiu/en/) · [PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=5)
-
-我带团队做品牌独立站增长。
+[**作品集 ↗**](https://the-alexliu.github.io/The-AlexLiu/) · [English](https://the-alexliu.github.io/The-AlexLiu/en/) · [PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=6)
 
 ## 精选项目
 
@@ -47,4 +45,4 @@ GMV 同比 **+511%**　·　ROAS 同比 **+41%**
 
 ---
 
-[LinkedIn](https://www.linkedin.com/in/the-alexliu/) · [中文 PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=5) · [English PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio-en.pdf?v=5)
+[LinkedIn](https://www.linkedin.com/in/the-alexliu/) · [中文 PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio.pdf?v=6) · [English PDF](https://the-alexliu.github.io/The-AlexLiu/assets/alex-liu-portfolio-en.pdf?v=6)
